@@ -1,0 +1,68 @@
+'use strict'
+const {chromium}=require('playwright')
+const path=require('node:path'),assert=require('node:assert/strict')
+const {pathToFileURL}=require('node:url')
+const site=path.resolve(process.argv[2]||'site')
+const local=file=>pathToFileURL(path.join(site,file)).href
+async function test(){
+ const browser=await chromium.launch({headless:true,executablePath:process.env.CELLFATE_BROWSER||undefined,args:['--disable-background-networking','--enable-unsafe-swiftshader','--use-angle=swiftshader']})
+ const errors=[]
+ try{
+  const p=await browser.newPage({viewport:{width:1280,height:760},hasTouch:true,reducedMotion:'reduce'})
+  p.on('pageerror',e=>errors.push(e.message))
+  await p.route(/^https?:/,r=>{errors.push(r.request().url());return r.abort()})
+  const tap=s=>p.locator(s).tap({timeout:8000})
+  const check=async(s,t)=>assert((await p.locator(s).innerText()).includes(t),s+' expected '+t)
+  const store=()=>p.evaluate(()=>JSON.stringify(localStorage))
+  await p.goto(local('about.html'))
+  assert(await p.evaluate(()=>[...document.images].length===3&&[...document.images].every(x=>x.naturalWidth>0)))
+  await check('nav','打开离线版')
+  await tap('nav a[href="./CellFate.html"]')
+  await p.waitForURL(local('CellFate.html'),{timeout:8000})
+  await check('#landing','开始游戏')
+  await p.goto(local('about.html'))
+  for(const width of [1440,970,701,390,320]){
+    await p.setViewportSize({width,height:730})
+    assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth))
+  }
+  for(const [entry,sel,word] of [['trace','#right','四个产物'],['live','#left','实时干预'],['course','article','细胞周期'],['practice','.coach','第 1 步']]){
+    await p.goto(local('about.html'))
+    await tap((entry==='course'?'nav ':'')+'a[href$="#'+entry+'"]')
+    await p.waitForURL(local('index.html')+'#'+entry,{timeout:8500})
+    await check(sel,word)
+  }
+  const initial=await store()
+  await tap('[data-bind]');await check('.coach','先选分子')
+  await tap('[data-choice="1"]');await tap('[data-bind]');await check('.coach','进入 M 期')
+  await tap('[data-choice="2"]');await tap('[data-bind]');await check('.coach','抑制')
+  await tap('[data-choice="0"]');await check('.coach','第 2 步')
+  await tap('[data-bind]');await check('.coach','信号传入')
+  await tap('[data-again]');await check('.coach','第 1 步')
+  assert.equal(initial,await store())
+  assert(await p.evaluate(()=>document.querySelector('#navigator').scrollWidth<=document.querySelector('#navigator').clientWidth))
+  await p.keyboard.press('1')
+  assert(await p.locator('[data-bind]').evaluate(x=>x===document.activeElement))
+  await p.keyboard.press('Enter');await check('.coach','信号传入')
+  await tap('#navigator [data-hub=continue]')
+  await p.locator('.piece[data-drag="0"]').press('Enter')
+  assert(await p.locator('[data-hit="0"]').evaluate(x=>x===document.activeElement))
+  await p.keyboard.press('Enter')
+  await p.locator('#timeline').getByText(/组装 G1/).first().waitFor({timeout:8000})
+  await tap('.brand');await check('#landing','继续游戏')
+  const progress=await store()
+  await tap('[data-hub=practice]');await tap('[data-choice="1"]');await tap('[data-bind]')
+  await check('#navigator','继续游戏')
+  await p.keyboard.press('Escape')
+  assert.equal(progress,await store())
+  await tap('#landing [data-hub=continue]');await check('#timeline','组装 G1')
+  await tap('.brand');await tap('.landingFoot a')
+  await p.waitForURL(local('about.html'),{timeout:8000})
+  await p.goto(local('CellFate.html'))
+  assert.equal(await p.locator('.landingFoot a').count(),0)
+  await tap('[data-hub=practice]');await check('.coach','第 1 步')
+  assert.deepEqual(errors,[])
+  console.log('PASS: intro page links, screenshots, local game link, practice by touch/keyboard, retry, persisted story unaffected, offline mode')
+ }finally{await browser.close()}
+}
+test().catch(e=>{console.error(e);process.exitCode=1})
+

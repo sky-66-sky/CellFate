@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07111d">
+<title>细胞命运 · Cell Fate | 作品介绍与离线下载</title>
+<meta name="description" content="细胞生物学第十二、十三章互动游戏。跟随细胞完成分裂，追踪染色体的去向，用对照实验判断检验点何时放行。">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;--mint:#67ecd3;--rule:#20394b}
+body{margin:0;background:radial-gradient(ellipse 55% 34% at 72% 17%,#0d3845,transparent),#07111d;color:#edf6ff;font:16px/1.85 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif}
+header,main,footer{width:min(1140px,89%);margin:auto}
+header,nav,.brand,.actions,footer{display:flex;align-items:center;gap:24px}
+header,footer{justify-content:space-between;border-bottom:1px solid var(--rule);padding:16px 0}
+a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible{outline:3px solid var(--mint);outline-offset:5px;border-radius:4px}
+.brand{gap:9px;font-size:21px;font-weight:700;color:#fff}
+nav a,footer{font-size:14px;color:#abc5d9}
+.hero,.pair{display:grid;align-items:center;grid-template-columns:1fr 1.08fr;gap:4%}
+.hero{padding:32px 0 42px}
+.hero img{mask-image:radial-gradient(ellipse 53% 53%,black 76%,transparent 100%),linear-gradient(transparent,#000 6% 92%,transparent);mask-composite:intersect}
+img{display:block;width:100%;height:auto}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(54px,6.6vw,96px);line-height:1.26;margin:13px 0 18px}
+span,.eyebrow{color:var(--mint)}.eyebrow{font-size:14px;font-weight:600;letter-spacing:2px}
+p{color:#b5cbdc;text-wrap:pretty}
+.actions{margin:28px 0 16px;gap:12px}
+.actions a{padding:10px 24px;font-weight:650;border-radius:12px;color:#cbdfef;background:#132635;border:1px solid #2c4c60}
+.actions .start{color:#06292c;background:var(--mint);border-color:transparent}
+.actions a:hover{filter:brightness(1.12);text-decoration:none}
+small{font-size:13px;color:#92b3c6}
+section{border-top:1px solid var(--rule);padding:46px 0}
+h2{font-size:clamp(25px,2.15vw,34px);line-height:1.45}
+.pair{grid-template-columns:1fr 1fr;align-items:start;gap:36px;margin-top:27px}
+.pair img{border:1px solid #2e4558;border-radius:15px;margin-bottom:22px}
+h3{font-size:clamp(19px,1.6vw,24px);line-height:1.5;margin:6px 0 12px}
+.pair a{display:block;padding-top:11px;font-weight:600}
+.notes{display:grid;grid-template-columns:1fr 2fr;gap:24px}
+.notes p+p{margin-top:10px}
+footer{border-top:1px solid var(--rule);border-bottom:none;padding-block:24px}
+@media(max-width:870px){
+ .actions a{padding:9px 16px}.actions{gap:8px}
+ .hero{grid-template-columns:1.15fr 1fr;gap:0}.hero p{font-size:15px}
+}
+@media(max-width:700px){
+ header,nav,footer{gap:13px}.brand{font-size:17px;gap:5px}.brand svg{width:26px}
+ nav a,footer{font-size:12px}
+ .hero,.pair,.notes{grid-template-columns:1fr}
+ .hero{padding:5px 0 28px}.hero img{grid-row:1;width:min(83%,335px);margin:0 auto 12px}
+ h1{font-size:49px;margin:5px 0 10px}.eyebrow{font-size:12px}
+ .actions{margin:17px 0 10px}.actions a{padding:10px 6px;text-align:center;flex:1;font-size:14px}
+ section{padding:28px 0}.notes{gap:12px}.pair img{margin-bottom:15px}.pair p,.notes p{font-size:15px}
+}
+</style>
+</head>
+<body>
+<header><a class="brand" href="./index.html"><svg width="36" height="36" viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="#50ebd3" stroke-width="2.8" transform="rotate(-42 22 22)"><rect x="2" y="9" width="40" height="26" rx="13"/><path d="M23 10C16 20 27 25 21 34"/><circle fill="#50ebd3" cx="12.8" cy="22" r="3.3"/><circle fill="#50ebd3" cx="31.5" cy="22" r="3.3"/></g></svg>Cell Fate</a>
+<nav><a href="./index.html#course">课件索引</a><a href="./CellFate.html" download>下载离线版 ↓</a></nav></header>
+<main>
+<div class="hero">
+<div>
+<div class="eyebrow">细胞生物学　/　第 12、13 章</div>
+<h1>细胞<span>命运</span></h1>
+<p>伤口边缘，一枚静息细胞收到了生长信号。它何时能复制 DNA？如果还有一条染色体没连好，分裂会继续吗？</p>
+<p>通过八关故事，组装蛋白质复合物，连接纺锤丝。</p>
+<div class="actions"><a class="start" href="./index.html">进入游戏　→</a><a href="./index.html#practice">新手练习</a></div>
+<small>练习可以反复尝试，不扣星，也不改动故事进度。</small>
+</div>
+<img src="media/cell.jpg" width="720" height="609" alt="有丝分裂中期，两极的纺锤丝连向中央的四条染色体">
+</div>
+<section>
+<h2>带着两个问题做对照</h2>
+<div class="pair">
+<div>
+<img src="media/meiosis.jpg" width="1440" height="900" alt="减数第一次分裂不分离的示例，四个产物分别含三、三、一、一条染色体">
+<div class="eyebrow">第十二章　/　减数分裂</div>
+<h3>四个产物能告诉你哪次分裂出错吗？</h3>
+<p>切换「减 I 不分离」和「减 II 不分离」，数一数有几个产物的染色体数异常。用「重看分离」追踪长染色体，再用「产物判读」检验自己的判断。</p>
+<a href="./index.html#trace">追踪染色体去向　→</a>
+</div>
+<div>
+<img src="media/checkpoint.jpg" width="1440" height="900" alt="有动粒未附着时，动态实验展示 SAC 信号与 CDK1 对照曲线">
+<div class="eyebrow">第十三章　/　纺锤体检验点</div>
+<h3>一处动粒未附着，整枚细胞会等吗？</h3>
+<p>打开「动粒未附着」，点「开始」。比较实线与虚线，观察 SAC 和 APC/C 的读数。等细胞停在前中期，再关掉这个开关，观察姐妹染色单体何时分开。</p>
+<a href="./index.html#live">进入动态实验　→</a>
+</div>
+</div>
+</section>
+<section class="notes"><h2>课程与模型</h2><div>
+<p>「知识手册」收录 19 节学习内容。<a href="./index.html#course">课件索引</a>按第十二、十三章整理了 16 个主题，方便从游戏回到理论。手册列有延伸阅读和参考项目。</p>
+<p>游戏用 2n = 4 的动物细胞演示分裂。阶段时长、活性曲线和干预阈值均为教学设定，不能据此推算真实细胞的生长速度或临床风险。</p>
+</div></section>
+<section class="notes"><h2>离线与存档</h2><div>
+<p>用支持 WebGL 的浏览器打开游戏。<a href="./CellFate.html" download>下载离线版</a>，下次双击 CellFate.html 即可运行。只有打开外部参考资料才需要联网。</p>
+<p>进度保存在当前浏览器。更换设备、浏览器或文件路径前，先在主页「存档管理」导出存档。到新版本中选择该文件，核对后点「合并并继续」。</p>
+</div></section>
+</main>
+<footer>Cell Fate　/　v1.0.1<a href="./THREE-LICENSE.txt">Three.js · MIT</a></footer>
+<script>
+if(location.protocol==='file:'){
+ for(const a of document.querySelectorAll('a[download]')){
+   a.removeAttribute('download')
+   a.textContent='打开离线版'
+ }
+}
+</script>
+</body></html>
