@@ -73,7 +73,7 @@ function left(){
  if(mode==='lab')LEFT.innerHTML='<div class="pills labMenu"><button class="on" data-do="mode:lab">快速判读</button><button data-do="mode:live">动态实验</button></div><div class="line"><h2>调控条件</h2>'+btn('clean',icon('reset',15)+' 重置','link')+'</div><div class="slider"><label for="production" class="line">Cyclin B 合成量 <b id="ratio" class="accent">'+Math.round(c.production*100)+'%</b></label><input type="range" id="production" min="0" max="100" step="5" value="'+Math.round(c.production*100)+'"></div>'+Bio.controls.map(([k,n,d,v])=>switchBtn(k,n,d,c[k],!v,'set')).join('')+'<div class="foot">'+btn('runGate','运行至检验结果 '+icon('arrow',16),'primary')+'<p class="sub" id="explain" style="margin-top:10px">试试打开「动粒未附着」，观察 SAC 的作用。</p></div>'
  if(mode==='lab')$('#production').oninput=e=>{
  c.production=Number(e.target.value)/100;$('#ratio').textContent=e.target.value+'%';playing=false;lastKey=''
- $('#explain').textContent='60% 为教学阈值。改变条件后从 G1 重新推演到当前进度。'
+ $('#explain').textContent='60% 为模拟阈值。改变条件后从 G1 重新推演到当前进度。'
  render(true)
  }
  if(mode==='goal')LEFT.innerHTML='<div class="line"><h2>机制挑战</h2><span class="counter">'+Object.keys(scores).length+' / '+cases.length+'</span></div><div class="tasks">'+cases.map((r,i)=>btn('case:'+i,'<b>'+String(i+1).padStart(2,'0')+'　'+r[0]+'</b><small>'+(scores[i]?'最佳 '+scores[i]+' 分':i===level?'调查中':'待调查')+'</small>','task '+(i===level?'on':''))).join('')+'</div><div class="foot sub">每案 100 分。首次检测免费，额外检测每次扣 10 分，误判每次扣 20 分。仅记录本机最佳成绩。</div>'
@@ -222,8 +222,8 @@ function play(){
  else{if(t>=stages().length)t=0;frameTime=performance.now();playing=true}
  render(true)
 }
-const menu=['使用说明','两章导读','计数与流式图','周期与同步化','凝缩与黏连','纺锤体与胞质分裂','减数分裂','配子与分离','MPF 的发现','Cyclin 与 CDK','Rb 与复制许可','DNA 损伤','CDK1 的活化','纺锤体检验点','APC/C 的支路','增殖与癌变','肿瘤演化','异常判读','四个转换','七个参考项目','存档管理','动态模型','课件索引','计数与模型边界']
-function courseGuide(){
+const menu=['使用说明','周期概览','计数与流式图','周期与同步化','凝缩与黏连','纺锤体与胞质分裂','减数分裂','配子与分离','MPF 的发现','Cyclin 与 CDK','Rb 与复制许可','DNA 损伤','CDK1 的活化','纺锤体检验点','APC/C 的支路','增殖与癌变','肿瘤演化','异常判读','四个转换','七个参考项目','存档管理','动态模型','主题索引','计数与模型边界']
+function topicGuide(){
  const rows=[
   ['细胞周期、DNA 含量与检验点',[1,2,11],'分裂观察 · G1 到 G2'],
   ['同步化与特殊细胞周期',[3],'手册阅读'],
@@ -242,8 +242,8 @@ function courseGuide(){
   ['癌基因、抑癌基因与多步演化',[11,16],'故事 08 · 失控的邻居'],
   ['肿瘤干细胞、治疗概述与 p53',[15,16,11],'手册阅读']
  ]
- return '<h2>课件索引</h2><p>按章节选择主题，点击绿色链接阅读相关内容。各主题下方列出了对应的游戏任务。图中分子、时间和干预结果均为示意。</p>'+
-  [rows.slice(0,7),rows.slice(7)].map((part,k)=>'<h3>'+(k?'第十三章 · 细胞增殖调控与癌细胞':'第十二章 · 细胞周期与细胞分裂')+'</h3>'+
+ return '<h2>主题索引</h2><p>选择感兴趣的主题，点击绿色链接阅读相关内容。每个主题下方都列出了对应的游戏任务。图中分子、时间和干预结果均为示意。</p>'+
+  [rows.slice(0,7),rows.slice(7)].map((part,k)=>'<h3>'+(k?'细胞增殖调控与癌细胞':'细胞周期与细胞分裂')+'</h3>'+
     part.map(([title,sections,game])=>'<div class="lessonRow"><div><b>'+title+'</b><small>'+game+'</small><div>'+sections.map(j=>btn('read:'+j,menu[j],'link')).join('')+'</div></div></div>').join('')
    ).join('')+'<aside>索引反映主题对应关系。经典实验、特殊细胞周期、治疗概述等内容以阅读为主。完整的假设和简化见「动态模型」。</aside>'
 }
@@ -259,9 +259,9 @@ function read(i){
    article.innerHTML='<h2>怎么核对画面与读数？</h2><p>本例使用两对同源染色体，2n = 4。长、短各一对，红色表示父源，紫色表示母源。按着丝粒计数，1C 表示一套未复制的单倍体基因组的 DNA 含量。</p><h3>先确定计数范围</h3><div class="scroll"><table><tr><th>时相</th><th>每个细胞染色体数</th><th>DNA</th></tr><tr><td>G1</td><td>4</td><td>2C</td></tr><tr><td>复制结束至有丝分裂中期</td><td>4</td><td>4C</td></tr><tr><td>有丝分裂后期，胞质未分开</td><td>8</td><td>4C</td></tr><tr><td>正常减 I 结束后</td><td>2</td><td>2C</td></tr><tr><td>正常减 II 后期，胞质未分开</td><td>4</td><td>2C</td></tr><tr><td>正常减 II 结束后</td><td>2</td><td>1C</td></tr></table></div><p>两次减数分裂之间没有新的 S 期。交叉互换改变片段来源，独立取向改变整条同源染色体的去向。这里每对安排一次非姐妹交换。分裂产物的短线是染色体来源示意，为了阅读，已将去凝缩后的染色质画成直杆。</p><h3>为什么会出现 3、3、1、1 或 3、1、2、2？</h3><p>本例只改变一对长染色体的分配。减 I 同源不分离会影响四个产物。仅一枚细胞在减 II 发生姐妹不分离时，另外两个产物的数目正常。A、B 来自 L 细胞，C、D 来自 R 细胞。编号跟随细胞，旋转视角不会重新编号。</p><p>异常时只表示 DNA 多于或少于正常值。长短不提供真实碱基对数，不能把“多一条”直接换算为“多半个 C”。演示假定异常未及时纠正，两个分裂周期均完成，未模拟产物存活率。</p><h3>比较两种调控假设</h3><p>快速判读和救援将 Securin 降解与 Cyclin B 降解的主要作用分开显示。在动态实验中开启「Cyclin B 不降解」观察姐妹分离，再恢复默认，同时开启「Cyclin B 不降解」和「CDK1 抑制分离酶」重跑。后一种情形要求 Securin 与 CDK1 活性同时下降。脊椎动物存在这两种抑制途径，具体贡献随细胞环境而变。</p><aside>延伸阅读见 <a href="https://www.ncbi.nlm.nih.gov/books/NBK26840/" target="_blank" rel="noopener noreferrer">减数分裂机制</a>、<a href="https://www.ncbi.nlm.nih.gov/books/NBK557691/" target="_blank" rel="noopener noreferrer">染色体异常</a>、<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3035131/" target="_blank" rel="noopener noreferrer">分离酶的双重调控</a>。</aside>'
    article.scrollTop=0;return
  }
- if(i===22){article.innerHTML=courseGuide();article.scrollTop=0;return}
+ if(i===22){article.innerHTML=topicGuide();article.scrollTop=0;return}
  if(i===21){
-   article.innerHTML='<h2>动态实验与救援</h2><p>从完成复制的 G2 细胞出发。开始后调低 Cyclin B 合成或 Cdc25 强度，观察 CDK1 曲线。用「设本轮为对照」固定模拟片段或整轮结果，再恢复默认并重新开始。虚线为对照，实线为当前条件，竖线表示干预。里程碑按本轮和对照顺序显示。</p><h3>为什么有些开关会锁定？</h3><p>动态模式只影响当前及未来状态。进入 M 期后锁定 G2 调节，进入中期时锁定动粒和 SAC 条件。若想从 G2 起应用当前设置，选择「同条件重跑」。快速判读则会重算整轮，适合观察 G1 和 S 期问题。</p><h3>反馈与降解</h3><p>Cyclin B 增加可用的激酶复合物。Cdc25 促进 CDK1 活化，Wee1 加强抑制。活性 CDK1 又能增强 Cdc25 并减弱 Wee1。稳定附着后，SAC 抑制信号下降，APC/C 促进 Securin 和 Cyclin B 降解。分别观察两条支路时，模型允许姐妹先分开、退出 M 期受阻。开启「CDK1 抑制分离酶」后，CDK1 活性也要低于 0.22，姐妹才会分开。该阈值仅用于对照两种教学假设。</p><h3>时间与阈值</h3><p>每步 0.05 个模拟时间单位。用 CDK1 活性高于 0.46、Securin 低于 0.16 等条件近似阶段转换。图表各量分别归一化至 0–1，滑块百分数为相对默认输入。48 单位观测结束仍未分裂，只表示这一时段内未完成。以上参数均为教学设定，无实测单位。</p><h3>限时救援</h3><p>两次异常共享 45 秒答题时间。警报期间模拟减速。每次误判再扣 5 秒和 40 分，两次干预均奏效后观察分裂。打开手册或切入后台会暂停倒计时，退出模式结束本轮。救援最高分随存档一起导出。</p><aside>可复习手册第 12–14 节。</aside>'
+   article.innerHTML='<h2>动态实验与救援</h2><p>从完成复制的 G2 细胞出发。开始后调低 Cyclin B 合成或 Cdc25 强度，观察 CDK1 曲线。用「设本轮为对照」固定模拟片段或整轮结果，再恢复默认并重新开始。虚线为对照，实线为当前条件，竖线表示干预。里程碑按本轮和对照顺序显示。</p><h3>为什么有些开关会锁定？</h3><p>动态模式只影响当前及未来状态。进入 M 期后锁定 G2 调节，进入中期时锁定动粒和 SAC 条件。若想从 G2 起应用当前设置，选择「同条件重跑」。快速判读则会重算整轮，适合观察 G1 和 S 期问题。</p><h3>反馈与降解</h3><p>Cyclin B 增加可用的激酶复合物。Cdc25 促进 CDK1 活化，Wee1 加强抑制。活性 CDK1 又能增强 Cdc25 并减弱 Wee1。稳定附着后，SAC 抑制信号下降，APC/C 促进 Securin 和 Cyclin B 降解。分别观察两条支路时，模型允许姐妹先分开、退出 M 期受阻。开启「CDK1 抑制分离酶」后，CDK1 活性也要低于 0.22，姐妹才会分开。该阈值仅用于对照两种模型假设。</p><h3>时间与阈值</h3><p>每步 0.05 个模拟时间单位。用 CDK1 活性高于 0.46、Securin 低于 0.16 等条件近似阶段转换。图表各量分别归一化至 0–1，滑块百分数为相对默认输入。48 单位观测结束仍未分裂，只表示这一时段内未完成。以上参数均为模拟设定，无实测单位。</p><h3>限时救援</h3><p>两次异常共享 45 秒答题时间。警报期间模拟减速。每次误判再扣 5 秒和 40 分，两次干预均奏效后观察分裂。打开手册或切入后台会暂停倒计时，退出模式结束本轮。救援最高分随存档一起导出。</p><aside>可复习手册第 12–14 节。</aside>'
    article.scrollTop=0;return
  }
  if(i===20){
@@ -279,11 +279,11 @@ function read(i){
    article.scrollTop=0
    return
  }
- article.innerHTML=i?chapters[i-1]:'<h2>从一枚细胞开始</h2><p>第一次玩可以先选主页的「新手练习」，试着把分子与膜受体配对。练习不扣星，也不改动存档。「开始游戏」会带你进入第一关。有进度后可继续游戏，也可在关卡地图回到已解锁的关卡。点击左上角 Cell Fate 标志返回主页。动态实验和限时救援的读数、计时与对照规则见「动态模型」。</p><h3>故事模式</h3><p>依次完成八关。将工具拖到发光的目标上，或先点击工具，再点目标。也可以用 Tab 选中按钮并按回车。分子任务可点「细胞」切换尺度。每关初始三星，每次误操作或首次查看某一步提示扣一星，最低一星。重玩可提高最佳成绩。图鉴与成就随通关解锁，进度自动保存在本浏览器。</p><p>前六关围绕伤口修复。第二关回看 G1 期复制许可，第三关对照两枚细胞的损伤应答。第七关单独观察生殖细胞，第八关回到组织。分子构型、复制起点数、信号先后和分组干预是机制示意，不表示真实空间比例或医疗方案。</p><h3>分裂观察</h3><p>切换到减数分裂，可选择正常分离、减 I 不分离或减 II 不分离。点击「查看产物」，选中 A–D 追踪各条染色体来源。点「产物判读」练习判断异常发生在哪一次分裂。</p><p>Cell Fate 是一个课堂用的定性模型。分裂观察从中期开始，点「从头」可以从 G1 期观看。选阶段、拖动进度条或使用方向键前后切换，空格键播放或暂停。拖动模型旋转，滚轮或双指缩放。</p><h3>快速判读 · 一次只改变一个条件</h3><p>在调控沙盒的「快速判读」中打开「动粒未附着」，运行到检验结果。比较恢复附着与关闭 SAC 的两种结果。开关表示整轮条件，改变它会从 G1 重新计算到当前时刻。拖动 Cyclin B 合成量滑块，观察它对形成活性 MPF 的影响。60% 是演示设定，不是真实细胞的固定阈值。先发生的阻滞优先。</p><h3>机制挑战与癌变推演</h3><p>挑战中先观察读数，再选能解除病因的干预。推演中一轮表示一个观察窗口。两组均从 4 个细胞出发，正常组在密度阈值 12 以上停止净增长。促分裂改变可放宽限制。模拟损伤时，简化模型采用暂停增殖及移除部分细胞来表示完整应答。TP53 缺失仅削弱这里示范的应答。</p><h3>模型边界</h3><p>以 2n = 4 为例，红橙、紫色表示父源和母源，亮点表示动粒。阶段等长便于观察，曲线和活性条均为示意，数值没有实验单位。图中只绘出当前条件下可以到达的部分。减数分裂前的间期简化为常规三段，独立取向可以切换。三维形态、分裂沟和细胞器运动经过简化，计数以右侧为准。推演不代表临床风险或真实生长率。</p><h3>学习资料</h3><p>手册 01–19 对应第十二、十三章理论讲义。正文、游戏和模型均可离线使用，外部参考链接需联网。三维渲染使用 Three.js r160（MIT）。</p>'+btn('read:1','阅读第一节 '+icon('arrow',15),'link')
+ article.innerHTML=i?chapters[i-1]:'<h2>从一枚细胞开始</h2><p>第一次玩可以先选主页的「新手练习」，试着把分子与膜受体配对。练习不扣星，也不改动存档。「开始游戏」会带你进入第一关。有进度后可继续游戏，也可在关卡地图回到已解锁的关卡。点击左上角 Cell Fate 标志返回主页。动态实验和限时救援的读数、计时与对照规则见「动态模型」。</p><h3>故事模式</h3><p>依次完成八关。将工具拖到发光的目标上，或先点击工具，再点目标。也可以用 Tab 选中按钮并按回车。分子任务可点「细胞」切换尺度。每关初始三星，每次误操作或首次查看某一步提示扣一星，最低一星。重玩可提高最佳成绩。图鉴与成就随通关解锁，进度自动保存在本浏览器。</p><p>前六关围绕伤口修复。第二关回看 G1 期复制许可，第三关对照两枚细胞的损伤应答。第七关单独观察生殖细胞，第八关回到组织。分子构型、复制起点数、信号先后和分组干预是机制示意，不表示真实空间比例或医疗方案。</p><h3>分裂观察</h3><p>切换到减数分裂，可选择正常分离、减 I 不分离或减 II 不分离。点击「查看产物」，选中 A–D 追踪各条染色体来源。点「产物判读」练习判断异常发生在哪一次分裂。</p><p>Cell Fate 用定性模型展示细胞分裂。分裂观察从中期开始，点「从头」可以从 G1 期观看。选阶段、拖动进度条或使用方向键前后切换，空格键播放或暂停。拖动模型旋转，滚轮或双指缩放。</p><h3>快速判读 · 一次只改变一个条件</h3><p>在调控沙盒的「快速判读」中打开「动粒未附着」，运行到检验结果。比较恢复附着与关闭 SAC 的两种结果。开关表示整轮条件，改变它会从 G1 重新计算到当前时刻。拖动 Cyclin B 合成量滑块，观察它对形成活性 MPF 的影响。60% 是演示设定，不是真实细胞的固定阈值。先发生的阻滞优先。</p><h3>机制挑战与癌变推演</h3><p>挑战中先观察读数，再选能解除病因的干预。推演中一轮表示一个观察窗口。两组均从 4 个细胞出发，正常组在密度阈值 12 以上停止净增长。促分裂改变可放宽限制。模拟损伤时，简化模型采用暂停增殖及移除部分细胞来表示完整应答。TP53 缺失仅削弱这里示范的应答。</p><h3>模型边界</h3><p>以 2n = 4 为例，红橙、紫色表示父源和母源，亮点表示动粒。阶段等长便于观察，曲线和活性条均为示意，数值没有实验单位。图中只绘出当前条件下可以到达的部分。减数分裂前的间期简化为常规三段，独立取向可以切换。三维形态、分裂沟和细胞器运动经过简化，计数以右侧为准。推演不代表临床风险或真实生长率。</p><h3>学习资料</h3><p>手册的 19 节内容涵盖细胞周期、分裂调控、异常增殖与案例分析。正文、游戏和模型均可离线使用，外部参考链接需联网。三维渲染使用 Three.js r160（MIT）。</p>'+btn('read:1','阅读第一节 '+icon('arrow',15),'link')
  if(!i){
    const toolbar=document.createElement('div')
    toolbar.className='manualTools'
-   toolbar.innerHTML=btn('read:22','课件索引 '+icon('book',15),'link')+btn('read:20','存档管理 '+icon('arrow',15),'link')+btn('read:21','动态模型 '+icon('curve',15),'link')+btn('read:23','计数说明 '+icon('dna',15),'link')
+   toolbar.innerHTML=btn('read:22','主题索引 '+icon('book',15),'link')+btn('read:20','存档管理 '+icon('arrow',15),'link')+btn('read:21','动态模型 '+icon('curve',15),'link')+btn('read:23','计数说明 '+icon('dna',15),'link')
    if(document.querySelector('meta[name="cellfate-web"]')){
      toolbar.insertAdjacentHTML('beforeend',location.protocol==='file:'?'<a href="./CellFate.html">打开离线版</a>':'<a href="./CellFate.html" download="CellFate.html">下载离线版</a>')
    }
@@ -380,7 +380,7 @@ setMode('home')
 // 介绍页仅能打开以下入口，不从链接读取玩家数据。
 const entry=location.hash.slice(1)
 if(['practice','trace','live','continue'].includes(entry))$('#landing [data-hub="'+entry+'"]').click()
-else if(entry==='course')read(22)
+else if(entry==='topics'||entry==='course')read(22)
 requestAnimationFrame(animate)
 })()
 

@@ -1,4 +1,4 @@
-// 本模型只描述先后顺序和定性响应。t 以教学阶段为单位，不能换算为实验时间。
+// 本模型只描述先后顺序和定性响应。t 以模拟阶段为单位，不能换算为实验时间。
 const Bio = (() => {
  const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), smooth=(x,a,b)=>{let k=clamp((x-a)/(b-a));return k*k*(3-2*k)}
  const phase=(name,en,description,mechanism,page)=>({name,en,description,mechanism,page})
@@ -70,7 +70,7 @@ const Bio = (() => {
  const cyclin=(c.production??1)*(.76*smooth(t,1.04,3.60)+.24*smooth(t,2.68,5.58))*(1-(c.stable?0:decay)),cdk1=(sufficient(c)&&c.cdk&&!c.damage)?smooth(t,2.89,3.13)*cyclin*.89:0
  return {cyclin,cdk1,securin:smooth(t,.8,2.35)*(1-(c.lock?0:decay)),p21:c.damage&&c.p53?smooth(t,.1,.65):0,sac:c.sac?smooth(t,3.8,4.2)*(1-(c.loose?0:smooth(t,4.8,5.15))):0,apc:c.apc&&!(c.loose&&c.sac)?smooth(t,5.15,5.7):0}
  }
- // 一代是一次教学观察窗口。净增量取决于增殖、密度约束、损伤淘汰三个不同过程。
+ // 一代是一次模拟观察窗口。净增量取决于增殖、密度约束、损伤淘汰三个不同过程。
  function grow(prev,g,damage){
  const {ras,rb,p53}=g,stim=prev.n>0&&prev.n<12
  const divide=damage&&!p53 ? 0 : (stim ? .47 : 0)+(ras ? .30 : 0)+(rb ? .20 : 0)

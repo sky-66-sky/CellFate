@@ -85,7 +85,7 @@ function createLive({left,right,time,beep,note,icon,read}){
    if(!rescue)$('#simSpeed').onchange=e=>mult=Number(e.target.value)
    right.innerHTML='<div class="line"><h2>活性与含量</h2><small>相对值</small></div><div class="readouts">'+Object.entries(names).map(([k,n])=>'<div class="metric"><span>'+n+'</span><div><i id="bar-'+k+'" style="background:'+(colors[k]||'#8aa9c9')+'"></i></div><b id="read-'+k+'"></b></div>').join('')+'</div><hr>'+
     (rescue?'<h3>救援记录</h3><div id="journal"></div>':'<div class="line"><h3>实验对照</h3><select id="simAxis" aria-label="对照指标">'+Object.keys(colors).map(k=>'<option value="'+k+'" '+(axis===k?'selected':'')+'>'+names[k]+'</option>').join('')+'</select></div><div id="comparison"></div><div class="line sub"><span id="legend"></span><span>横轴为模拟时间</span></div><div id="milestones"></div><div class="line">'+el('save','设本轮为对照','link')+el('normal','标准对照','link')+'</div>')+
-    '<hr><h3 id="why"></h3><p id="interpret" class="mechanism"></p><small id="lastAction"></small><div class="line">'+el('notes','模型说明','link')+el('learn','查阅课件知识','link')+'</div>'
+    '<hr><h3 id="why"></h3><p id="interpret" class="mechanism"></p><small id="lastAction"></small><div class="line">'+el('notes','模型说明','link')+el('learn','查看相关知识','link')+'</div>'
    if(!rescue)$('#simAxis').onchange=e=>{axis=e.target.value;dirty=true}
  }
  function graph(){
@@ -126,7 +126,7 @@ function createLive({left,right,time,beep,note,icon,read}){
      graph()
      right.querySelector('[data-live=save]').disabled=run.ticks===0
      const e=run.log.at(-1)
-     $('#lastAction').textContent=e?'最近干预　'+e.stamp.toFixed(2)+'　'+K.labels[e.key]+' '+formatVal(e.value):'曲线和时间为教学示意。'
+     $('#lastAction').textContent=e?'最近干预　'+e.stamp.toFixed(2)+'　'+K.labels[e.key]+' '+formatVal(e.value):'曲线和时间仅为示意。'
    }else{
      const r=drill
      $('#remaining').textContent=Math.max(0,Math.ceil(r.remaining))+' s'

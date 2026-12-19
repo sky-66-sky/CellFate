@@ -25,9 +25,9 @@ async function test(){
     await p.setViewportSize({width,height:730})
     assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth))
   }
-  for(const [entry,sel,word] of [['trace','#right','四个产物'],['live','#left','实时干预'],['course','article','细胞周期'],['practice','.coach','第 1 步']]){
+  for(const [entry,sel,word] of [['trace','#right','四个产物'],['live','#left','实时干预'],['topics','article','细胞周期'],['practice','.coach','第 1 步']]){
     await p.goto(local('about.html'))
-    await tap((entry==='course'?'nav ':'')+'a[href$="#'+entry+'"]')
+    await tap((entry==='topics'?'nav ':'')+'a[href$="#'+entry+'"]')
     await p.waitForURL(local('index.html')+'#'+entry,{timeout:8500})
     await check(sel,word)
   }

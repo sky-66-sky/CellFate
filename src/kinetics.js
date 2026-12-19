@@ -59,7 +59,7 @@ const Kinetics=(()=>{
        r.split=now;r.bad=c.loose&&!c.sac;r.t=6
      }
    }else{
-     // 教学拆分两支路，稳定 Cyclin B 可使退出 M 期受阻。
+     // 模型分别处理两条支路，稳定 Cyclin B 可使退出 M 期受阻。
      r.t=Math.min(r.k>.17||r.b>.26?6.85:9,r.t+tick*.79)
      if(r.t>=9)r.end=r.bad?'染色体错分配':'正常分裂'
    }

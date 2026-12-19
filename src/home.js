@@ -29,7 +29,7 @@ function createHome({story,icon,read,setMode,beep}){
    active=true;last=0
    const s=snapshot(),cur=s.chapters[s.active],n=cur.stars.filter(Boolean).length,all=n===8
    const has=cur.step||cur.links.length||cur.miss||cur.hints.length||n
-   home.innerHTML='<div class="heroCopy"><div class="pretitle"><i></i>CELL BIOLOGY　 /　12 — 13</div>'+
+   home.innerHTML='<div class="heroCopy"><div class="pretitle"><i></i>CELL BIOLOGY　 /　CELL CYCLE</div>'+
     '<h1>细胞<span>命运</span></h1><p>从一枚静息细胞出发，调节周期蛋白，连接纺锤丝。<br>每一次干预，都可能改变分裂的结局。</p>'+
     '<div class="heroBtns">'+B('continue',icon('play',17)+(has?'继续游戏':'开始游戏'),'primary')+B('map',icon('map',19)+'关卡地图','outline')+B('practice',icon('mouse',17)+'新手练习','link')+'</div>'+
     '<div class="missionProgress"><div class="line"><span>'+(all?'八关已通关':(has?'当前':'起点')+'　0'+(cur.chapter+1)+'　'+Missions.chapters[cur.chapter].name)+'</span><span class="gold">★ '+cur.stars.reduce((a,b)=>a+b,0)+' / 24</span></div>'+

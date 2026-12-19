@@ -1,5 +1,5 @@
 'use strict'
-// 教学试配只使用临时状态，判定与第一关共用，不接触正式关卡的存档。
+// 新手练习只使用临时状态，判定与第一关共用，不接触正式关卡的存档。
 function practiceView(dialog,icon,beep,label){
  let trial=Missions.fresh()
  const task=Missions.current(trial)
